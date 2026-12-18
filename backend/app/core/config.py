@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "Loan Distribution CRM"
     APP_ENV: str = "development"
     DEBUG: bool = False
+    API_PREFIX: str = "/api"
     API_V1_PREFIX: str = "/api/v1"
     CORS_ORIGINS: list[str] = Field(
         default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]
@@ -62,11 +63,12 @@ class Settings(BaseSettings):
     OPENAI_VISION_MODEL: str = "gpt-4o-mini"
     OPENAI_TEXT_MODEL: str = "gpt-4o-mini"
 
-    # Meta Cloud APIs (WhatsApp / Instagram)
+    # Meta Cloud APIs & n8n Webhooks
     META_VERIFY_TOKEN: str | None = None
     META_APP_SECRET: str | None = None
     WHATSAPP_ACCESS_TOKEN: str | None = None
     WHATSAPP_PHONE_NUMBER_ID: str | None = None
+    N8N_WEBHOOK_API_KEY: str | None = None
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
@@ -84,7 +86,7 @@ class Settings(BaseSettings):
             return [str(item).strip() for item in value if str(item).strip()]
         raise ValueError("CORS_ORIGINS must be a list or comma-separated string")
 
-    @field_validator("S3_ENDPOINT_URL", mode="before")
+    @field_validator("S3_ENDPOINT_URL", "N8N_WEBHOOK_API_KEY", mode="before")
     @classmethod
     def empty_str_to_none(cls, value: Any) -> Any:
         """Normalize blank optional strings to None."""

@@ -18,7 +18,7 @@ from app.core.database import get_db
 from app.models.user import User, UserRole
 
 oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl=f"{settings.API_V1_PREFIX}/auth/login",
+    tokenUrl=f"{settings.API_PREFIX}/auth/token",
     auto_error=True,
 )
 
